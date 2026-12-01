@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essay Writing II — Lecture Summaries</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">EW</div>
+        <div>
+          <h1>Essay Writing II</h1>
+          <p class="subtitle">Lecture-by-Lecture Summaries &bull; Instructor: Amal Akram</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search topics, signal words, rules..."
+            aria-label="Search lecture summaries"
+          />
+          <button id="clearSearchBtn" class="clear-btn" title="Clear search" hidden>&times;</button>
+        </div>
+        <button id="themeToggle" class="icon-btn" title="Toggle dark/light theme" aria-label="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Lecture navigation">
+      <div class="mode-switch" role="tablist" aria-label="Study mode">
+        <button id="modeLecturesBtn" class="mode-btn active" type="button" role="tab" aria-selected="true">
+          📚 Lectures
+        </button>
+        <button id="modeExamsBtn" class="mode-btn" type="button" role="tab" aria-selected="false">
+          📝 Exam Models (8)
+        </button>
+      </div>
+
+      <div class="sidebar-header">
+        <h2 id="sidebarHeading">Lectures (8 Files)</h2>
+        <span id="sidebarBadge" class="badge-muted" title="Lecture-7.pdf was not present in the folder">Note: Lec 7 missing</span>
+      </div>
+
+      <nav id="lectureNav" class="lecture-nav">
+        <!-- Populated by app.js -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="viewAllBtn" class="secondary-btn" type="button">View All Lectures</button>
+        <button id="toggleAllAnswersBtn" class="secondary-btn" type="button" style="margin-top:0.45rem;">Expand All Solutions</button>
+      </div>
+    </aside>
+
+    <main class="content" id="mainContent">
+      <!-- Populated by app.js -->
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Summarized directly from the 8 PDF lecture files in this folder &bull; Essay Writing II (ACU)</p>
+  </footer>
+
+  <script src="exams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
