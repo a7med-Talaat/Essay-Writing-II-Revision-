@@ -1423,9 +1423,26 @@ const modeLecturesBtn = document.getElementById("modeLecturesBtn");
 const modeExamsBtn = document.getElementById("modeExamsBtn");
 const sidebarHeading = document.getElementById("sidebarHeading");
 const sidebarBadge = document.getElementById("sidebarBadge");
+const backToTopBtn = document.getElementById("backToTopBtn");
+
+function getSavedTheme() {
+  try {
+    return localStorage.getItem("ew2-theme");
+  } catch (_) {
+    return null;
+  }
+}
+
+function saveTheme(val) {
+  try {
+    localStorage.setItem("ew2-theme", val);
+  } catch (_) {
+    // Ignore storage errors in restricted mobile WebViews
+  }
+}
 
 // Theme initialization
-if (localStorage.getItem("ew2-theme") === "dark") {
+if (getSavedTheme() === "dark") {
   document.body.classList.add("dark");
   themeIcon.textContent = "☀️";
 }
@@ -1433,7 +1450,7 @@ if (localStorage.getItem("ew2-theme") === "dark") {
 themeToggle.addEventListener("click", () => {
   const isDark = document.body.classList.toggle("dark");
   themeIcon.textContent = isDark ? "☀️" : "🌙";
-  localStorage.setItem("ew2-theme", isDark ? "dark" : "light");
+  saveTheme(isDark ? "dark" : "light");
 });
 
 function escapeRegExp(str) {
@@ -1470,6 +1487,7 @@ function highlightMatches(container, query) {
     const node = walker.currentNode;
     if (
       node.nodeValue.trim() &&
+      node.parentElement &&
       !node.parentElement.closest("button, script, style")
     ) {
       nodes.push(node);
@@ -1960,6 +1978,26 @@ function render() {
   updateModeUI();
   renderSidebar();
   renderContent();
+
+  if (window.innerWidth <= 600) {
+    const activePill = lectureNav.querySelector(".nav-item.active");
+    if (activePill) {
+      activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  }
+}
+
+if (backToTopBtn) {
+  window.addEventListener(
+    "scroll",
+    () => {
+      backToTopBtn.hidden = window.scrollY < 300;
+    },
+    { passive: true }
+  );
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
 
 // Mode switches
